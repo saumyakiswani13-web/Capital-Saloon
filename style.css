@@ -1,0 +1,60 @@
+:root{--ink:#0d0d0d;--soft:#f3f3f3;--line:#d4d4d4;--grey:#5c5c5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.65 "Hind",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,.brand{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;line-height:.95;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1rem 1.25rem;background:#fff}
+.brand{font-size:1.7rem;font-weight:700;text-decoration:none}.brand b{font-weight:900}
+nav{display:flex;gap:1.75rem}
+nav a{text-decoration:none;font-weight:600;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+nav a:hover,nav a[aria-current]{background-size:100% 2px}
+.burger{display:none;background:#fff;border:2px solid var(--ink);padding:.35rem .9rem;font:600 1rem Hind,sans-serif}
+.pole{height:16px;border-block:2px solid var(--ink);background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,#fff 12px 24px);animation:pole 1.2s linear infinite}
+@keyframes pole{to{background-position:33.94px 0}}
+
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(3rem,7vw,5rem);overflow:hidden}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);font-weight:900;max-width:9em}
+.cut{position:relative;height:0;margin:2.2rem 0 2.6rem;border-top:3px dashed var(--ink);width:0;animation:draw 3s .3s ease-in-out forwards}
+@keyframes draw{to{width:calc(100% - 110px)}}
+.cut svg{position:absolute;right:-108px;top:-31px;width:108px;overflow:visible;fill:var(--ink);stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cut circle{fill:#fff;stroke-width:4}
+.b{transform-origin:60px 30px;animation:snip .7s ease-in-out infinite alternate}
+.b2{animation-name:snip2}
+@keyframes snip{to{transform:rotate(-9deg)}}
+@keyframes snip2{to{transform:rotate(9deg)}}
+.lead{font-size:1.25rem;max-width:32em;margin:0 0 2rem}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:600 1rem Hind,sans-serif;padding:.8rem 1.6rem;border:2px solid var(--ink);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem 4rem;padding:3.5rem 0;border-top:1px solid var(--line)}
+main>.hero+.split{border-top:2px solid var(--ink)}
+h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;margin-bottom:1rem}
+h2{font-size:2.4rem;font-weight:900}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.list li:hover{padding-inline:1rem;background:var(--soft)}
+.list strong{font:900 1.6rem "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.list span{color:var(--grey);max-width:20em;text-align:right}
+form{display:grid;gap:1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:2px solid var(--ink);border-radius:0;background:#fff;width:100%}
+form .btn{justify-self:start}
+#formNote{margin:0;min-height:1.5em;font-weight:600}
+address{font-style:normal;font-size:1.2rem;margin-bottom:1rem}
+iframe{width:100%;height:380px;border:2px solid var(--ink);filter:grayscale(1)}
+footer{padding:1.5rem 1.25rem;text-align:center;font-size:.95rem;color:var(--grey)}footer p{margin:.2rem 0}
+
+@media (max-width:760px){
+ .burger{display:block}
+ nav{display:none;flex-direction:column;gap:.6rem;width:100%;padding-top:.9rem}nav.open{display:flex}
+ .split{grid-template-columns:1fr;padding:2.5rem 0}
+ .list li{flex-direction:column;gap:.2rem}.list span{text-align:left}
+ .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cut{width:calc(100% - 110px)}}
